@@ -21,7 +21,7 @@ from aiogram.fsm.storage.memory import MemoryStorage
 # ==================== НАСТРОЙКИ ====================
 BOT_TOKEN = "9294579867:AAH8gHi6YWItQ913Q9Q2G7Uh1AkEirWikZI" 
 ADMIN_GROUP_ID = -1005873137293        # ID группы модераторов
-CHANNEL_ID = --1004404193045            # ID твоего канала
+CHANNEL_ID = -1004404193045            # ID твоего канала
 DB_PATH = "predlozhka.db"
 # ===================================================
 
