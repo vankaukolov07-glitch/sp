@@ -19,9 +19,9 @@ from aiogram.fsm.state import State, StatesGroup
 from aiogram.fsm.storage.memory import MemoryStorage
 
 # ==================== НАСТРОЙКИ ====================
-BOT_TOKEN = "8022903371:AAGRn8HDmh4hnrfq23vyHNyDHtoEFdvCacg" 
-ADMIN_GROUP_ID = -1003856239103        # ID группы модераторов
-CHANNEL_ID = -1002299762880            # ID твоего канала
+BOT_TOKEN = "9294579867:AAH8gHi6YWItQ913Q9Q2G7Uh1AkEirWikZI" 
+ADMIN_GROUP_ID = -5214333260        # ID группы модераторов
+CHANNEL_ID = --1004404193045            # ID твоего канала
 DB_PATH = "predlozhka.db"
 # ===================================================
 
@@ -94,8 +94,8 @@ async def cmd_start(message: types.Message):
     # Проверяем, не пишет ли это бот из группы
     if message.chat.type == "private":
         await message.answer(
-            "👋 **Добро пожаловать в предложку Сплетни Мурома!**\n\n"
-            "Присылай новости прямо сюда. Всё модерируется анонимно. Мы опубликуем самое интересное!",
+            "👋 Добро пожаловать в предложку ГП!\n\n"
+            "Присылай прямо сюда.",
             parse_mode="Markdown"
         )
 
@@ -125,7 +125,7 @@ async def handle_photo_submission(message: types.Message):
     except IOError:
         font = ImageFont.load_default()
         
-    watermark_text = "spletni murom"
+    watermark_text = "GP"
     
     # Вычисляем размеры текста
     text_bbox = draw.textbbox((0, 0), watermark_text, font=font)
@@ -198,7 +198,7 @@ async def handle_user_submission(message: types.Message):
         reply_markup=get_admin_keyboard(message.from_user.id),
         parse_mode="Markdown"
     )
-    await message.reply("✈️ Твоя новость отправлена!")
+    await message.reply("✈️ Твоя фотка отправлена!")
 
 # ----------------- ХЕНДЛЕРЫ АДМИН ГРУППЫ -----------------
 @dp.message(Command("stats"))
@@ -223,7 +223,7 @@ async def publish_post(callback: CallbackQuery):
         
         author_id = await get_post_author(target_msg.message_id)
         if author_id:
-            try: await bot.send_message(author_id, "🎉 Твоя новость опубликована в канале!")
+            try: await bot.send_message(author_id, "🎉 Твоя фота опубликована в канале!")
             except: pass
     await callback.answer("Опубликовано!")
 
